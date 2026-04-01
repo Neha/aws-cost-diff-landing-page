@@ -1,0 +1,254 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>aws-cost-diff — Know the cost before you deploy</title>
+  <meta name="description" content="Estimate AWS cost impact from Terraform plans before merge or deploy. One command. No dashboards. No tagging.">
+  <meta property="og:title" content="aws-cost-diff — Know the cost before you deploy">
+  <meta property="og:description" content="Estimate AWS cost impact from Terraform plans before merge or deploy.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://github.com/neha/aws-cost-diff">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>$</text></svg>">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+  <!-- Nav -->
+  <nav>
+    <a href="#" class="nav-logo">aws-cost-diff</a>
+    <div class="nav-links">
+      <a href="#features">Features</a>
+      <a href="#how-it-works">How it works</a>
+      <a href="https://www.npmjs.com/package/aws-cost-diff" target="_blank" rel="noopener noreferrer">npm</a>
+      <a href="https://github.com/neha/aws-cost-diff" class="btn btn-secondary" target="_blank" rel="noopener noreferrer">GitHub</a>
+      <button class="theme-toggle" onclick="toggleTheme()" aria-label="Toggle theme">
+        <span class="icon-moon">&#9790;</span>
+        <span class="icon-sun">&#9788;</span>
+      </button>
+    </div>
+  </nav>
+
+  <!-- Hero -->
+  <section class="hero">
+    <div class="hero-badge">v0.1.0 &middot; Now on npm</div>
+    <h1>Know the <span>cost</span> before you deploy</h1>
+    <p>aws-cost-diff estimates the monthly AWS cost impact of your Terraform changes. One command. No dashboards. No tagging.</p>
+    <div class="hero-actions">
+      <a href="https://github.com/neha/aws-cost-diff" class="btn btn-primary" target="_blank" rel="noopener noreferrer">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M12 0c-6.626 0-12 5.373-12 12 0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23.957-.266 1.983-.399 3.003-.404 1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576 4.765-1.589 8.199-6.086 8.199-11.386 0-6.627-5.373-12-12-12z"/></svg>
+        View on GitHub
+      </a>
+      <a href="https://www.npmjs.com/package/aws-cost-diff" class="btn btn-secondary" target="_blank" rel="noopener noreferrer">npm package</a>
+    </div>
+    <div class="install-cmd" onclick="navigator.clipboard.writeText('npm install -g aws-cost-diff')">
+      <span class="prompt">$</span>
+      <span class="cmd">npm install -g aws-cost-diff</span>
+      <span class="copy">click to copy</span>
+    </div>
+  </section>
+
+  <!-- Terminal Demo -->
+  <section class="terminal-section fade-in">
+    <div class="terminal">
+      <div class="terminal-bar">
+        <div class="terminal-dot red"></div>
+        <div class="terminal-dot yellow"></div>
+        <div class="terminal-dot green"></div>
+        <span class="terminal-title">Terminal</span>
+        <div style="width: 36px"></div>
+      </div>
+      <div class="terminal-body"><span class="g">$</span> <span class="w">terraform show -json plan.tfplan | aws-cost-diff</span>
+
+<span class="b">aws-cost-diff v0.1.0</span>
+<span class="d">────────────────────────────────────────────────────────────</span>
+
+  <span class="w">Cost Impact Summary</span>
+  Resources added:    <span class="g">5</span>
+  Resources removed:  <span class="r">1</span>
+  Resources modified: <span class="y">1</span>
+
+  Estimated Monthly Delta: <span class="r">+$36.05/mo</span>
+  Before: $0.00/mo → After: $36.05/mo
+
+<span class="d">┌────────────────────────────────────┬──────────┬──────────┬──────────┬──────────┐</span>
+<span class="d">│</span> <span class="w">Resource</span>                           <span class="d">│</span> <span class="w">Action</span>   <span class="d">│</span> <span class="w">Before</span>   <span class="d">│</span> <span class="w">After</span>    <span class="d">│</span> <span class="w">Delta</span>    <span class="d">│</span>
+<span class="d">├────────────────────────────────────┼──────────┼──────────┼──────────┼──────────┤</span>
+<span class="d">│</span> aws_nat_gateway.main               <span class="d">│</span> <span class="g">+ create</span> <span class="d">│</span> -        <span class="d">│</span> $32.40   <span class="d">│</span> <span class="r">+$32.40</span>  <span class="d">│</span>
+<span class="d">│</span> aws_eip.nat                        <span class="d">│</span> <span class="g">+ create</span> <span class="d">│</span> -        <span class="d">│</span> $3.65    <span class="d">│</span> <span class="r">+$3.65</span>   <span class="d">│</span>
+<span class="d">│</span> aws_instance.web                   <span class="d">│</span> <span class="g">+ create</span> <span class="d">│</span> -        <span class="d">│</span> $62.05   <span class="d">│</span> <span class="r">+$62.05</span>  <span class="d">│</span>
+<span class="d">│</span> aws_db_instance.main               <span class="d">│</span> <span class="y">~ update</span> <span class="d">│</span> $25.55   <span class="d">│</span> $102.20  <span class="d">│</span> <span class="r">+$76.65</span>  <span class="d">│</span>
+<span class="d">└────────────────────────────────────┴──────────┴──────────┴──────────┴──────────┘</span>
+
+  <span class="r">High-Risk Changes</span>
+  <span class="r">[!!!]</span> aws_db_instance.main: Large RDS instance class jump: db.t3.micro → db.r5.large
+  <span class="o">[!!]</span>  aws_nat_gateway.main: New NAT Gateway adds ~$32+/mo
+
+  <span class="b">Recommendations</span>
+  <span class="b">[rule]</span> aws_ebs_volume.data: Switch gp2 → gp3 — 20% cheaper
+  <span class="b">[rule]</span> aws_db_instance.main: Consider Graviton db.r6g.large — ~20% cheaper
+  <span class="g">[AI]</span>   aws_instance.web: t3.large may be oversized — evaluate t3.medium</div>
+    </div>
+  </section>
+
+  <!-- Features -->
+  <section class="features fade-in" id="features">
+    <div class="features-header">
+      <h2>Cost review as part of code review</h2>
+      <p>Everything you need to catch cost surprises before they ship.</p>
+    </div>
+    <div class="features-grid fade-in-group">
+      <div class="feature-card fade-in">
+        <span class="feature-icon" aria-hidden="true">$</span>
+        <h3>Dollar-amount diffs</h3>
+        <p>See per-resource and total monthly cost delta. Reviewers see cost impact the same way they see code changes.</p>
+      </div>
+      <div class="feature-card fade-in">
+        <span class="feature-icon" aria-hidden="true">!</span>
+        <h3>Risk detection</h3>
+        <p>Catches silent cost traps: NAT Gateways ($32+/mo), large RDS jumps, single-AZ databases, and oversized instances.</p>
+      </div>
+      <div class="feature-card fade-in">
+        <span class="feature-icon" aria-hidden="true">~</span>
+        <h3>Idle resource alerts</h3>
+        <p>Spots unattached EBS volumes, unassociated Elastic IPs, and load balancers with no targets.</p>
+      </div>
+      <div class="feature-card fade-in">
+        <span class="feature-icon" aria-hidden="true">&gt;</span>
+        <h3>Optimization tips</h3>
+        <p>Actionable suggestions: gp2 to gp3, Spot instances, Graviton, old-gen upgrades — with estimated savings.</p>
+      </div>
+      <div class="feature-card fade-in">
+        <span class="feature-icon" aria-hidden="true">#</span>
+        <h3>CI gating</h3>
+        <p>Exits with code 2 on cost increases. Block merges that blow the budget in GitHub Actions or GitLab CI.</p>
+      </div>
+      <div class="feature-card fade-in">
+        <span class="feature-icon" aria-hidden="true">*</span>
+        <h3>AI analysis</h3>
+        <p>Optional Claude-powered deep analysis for rightsizing, architectural cost patterns, and service alternatives.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- How it works -->
+  <section class="how-it-works fade-in" id="how-it-works">
+    <h2>Three steps. Thirty seconds.</h2>
+    <div class="steps">
+      <div class="step">
+        <div class="step-num">1</div>
+        <div class="step-content">
+          <h3>Generate your Terraform plan</h3>
+          <p>Run your normal Terraform workflow and export the plan as JSON.</p>
+          <code>terraform show -json plan.tfplan > plan.json</code>
+        </div>
+      </div>
+      <div class="step">
+        <div class="step-num">2</div>
+        <div class="step-content">
+          <h3>Run aws-cost-diff</h3>
+          <p>Pipe it in or pass the file. Get instant cost impact analysis.</p>
+          <code>aws-cost-diff --plan plan.json</code>
+        </div>
+      </div>
+      <div class="step">
+        <div class="step-num">3</div>
+        <div class="step-content">
+          <h3>Review and ship with confidence</h3>
+          <p>Generate a markdown report for your PR. No more bill surprises.</p>
+          <code>aws-cost-diff --plan plan.json --output report.md</code>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Supported Resources -->
+  <section class="resources fade-in">
+    <h2>Supported resources</h2>
+    <p>Priced via the AWS Pricing API with intelligent fallbacks.</p>
+    <div class="resource-list">
+      <div class="resource-item">
+        <span class="label">Compute</span>
+        aws_instance
+      </div>
+      <div class="resource-item">
+        <span class="label">Database</span>
+        aws_db_instance
+      </div>
+      <div class="resource-item">
+        <span class="label">Storage</span>
+        aws_ebs_volume
+      </div>
+      <div class="resource-item">
+        <span class="label">Networking</span>
+        aws_nat_gateway
+      </div>
+      <div class="resource-item">
+        <span class="label">Load Balancing</span>
+        aws_lb / aws_alb
+      </div>
+      <div class="resource-item">
+        <span class="label">Caching</span>
+        aws_elasticache_cluster
+      </div>
+      <div class="resource-item">
+        <span class="label">Networking</span>
+        aws_eip
+      </div>
+      <div class="resource-item">
+        <span class="label">More coming</span>
+        Lambda, CloudFront...
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA -->
+  <section class="cta fade-in">
+    <h2>Stop guessing. Start diffing.</h2>
+    <p>Free, open source, and ready in 30 seconds.</p>
+    <div class="cta-actions">
+      <a href="https://github.com/neha/aws-cost-diff" class="btn btn-primary" target="_blank" rel="noopener noreferrer">Get started</a>
+      <a href="https://www.npmjs.com/package/aws-cost-diff" class="btn btn-secondary" target="_blank" rel="noopener noreferrer">View on npm</a>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer>
+    <p>Built by <a href="https://github.com/neha" target="_blank" rel="noopener noreferrer">Neha Sharma</a> &middot; MIT License &middot; <a href="https://github.com/neha/aws-cost-diff" target="_blank" rel="noopener noreferrer">GitHub</a></p>
+  </footer>
+
+  <script>
+    function toggleTheme() {
+      const html = document.documentElement;
+      const current = html.getAttribute('data-theme');
+      const next = current === 'light' ? 'dark' : 'light';
+      html.setAttribute('data-theme', next);
+      localStorage.setItem('theme', next);
+    }
+
+    (function() {
+      const saved = localStorage.getItem('theme');
+      if (saved) {
+        document.documentElement.setAttribute('data-theme', saved);
+      }
+    })();
+
+    // Scroll-triggered fade-in animations
+    (function() {
+      var observer = new IntersectionObserver(function(entries) {
+        entries.forEach(function(entry) {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('visible');
+            observer.unobserve(entry.target);
+          }
+        });
+      }, { threshold: 0.1, rootMargin: '0px 0px -40px 0px' });
+
+      document.querySelectorAll('.fade-in').forEach(function(el) {
+        observer.observe(el);
+      });
+    })();
+  </script>
+</body>
+</html>
